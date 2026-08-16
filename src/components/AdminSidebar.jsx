@@ -1,56 +1,115 @@
-function AdminSidebar({ activePage, setActivePage }) {
+import { NavLink } from "react-router-dom";
+
+function AdminSidebar() {
   const menuItems = [
-    { name: "Dashboard", icon: "▦" },
-    { name: "Outreach", icon: "◎" },
-    { name: "Students", icon: "♙" },
-    { name: "Applications", icon: "▤" },
-    { name: "Analytics", icon: "▥" },
-    { name: "Follow-ups", icon: "↻" },
+    {
+      label: "Dashboard",
+      path: "/admin/dashboard",
+      icon: "▦",
+    },
+    {
+      label: "Outreach",
+      path: "/admin/outreach",
+      icon: "◎",
+    },
+    {
+      label: "Students",
+      path: "/admin/students",
+      icon: "♙",
+    },
+    {
+      label: "Applications",
+      path: "/admin/applications",
+      icon: "▤",
+    },
+    {
+      label: "Analytics",
+      path: "/admin/analytics",
+      icon: "▥",
+    },
+    {
+      label: "Follow-ups",
+      path: "/admin/follow-ups",
+      icon: "↻",
+    },
   ];
 
   return (
     <aside className="admin-sidebar">
 
       <div className="sidebar-brand">
-        <div className="sidebar-logo">K</div>
+
+        <div className="sidebar-logo">
+          K
+        </div>
+
         <span>Katalyst</span>
+
       </div>
 
-      <div className="sidebar-label">
+
+      <p className="sidebar-section-title">
         MAIN MENU
-      </div>
+      </p>
 
-      <nav>
+
+      <nav className="sidebar-nav">
+
         {menuItems.map((item) => (
-          <button
-            key={item.name}
-            className={
-              activePage === item.name
-                ? "sidebar-item active"
-                : "sidebar-item"
+
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className={({ isActive }) =>
+              `sidebar-link ${
+                isActive ? "active" : ""
+              }`
             }
-            onClick={() => setActivePage(item.name)}
           >
+
             <span className="sidebar-icon">
               {item.icon}
             </span>
 
-            {item.name}
-          </button>
+            <span>
+              {item.label}
+            </span>
+
+          </NavLink>
+
         ))}
+
       </nav>
+
 
       <div className="sidebar-bottom">
 
-        <button className="sidebar-item">
-          <span className="sidebar-icon">⚙</span>
-          Settings
-        </button>
+        <NavLink
+          to="/admin/settings"
+          className={({ isActive }) =>
+            `sidebar-link ${
+              isActive ? "active" : ""
+            }`
+          }
+        >
+          <span className="sidebar-icon">
+            ⚙
+          </span>
 
-        <button className="sidebar-item logout">
-          <span className="sidebar-icon">↪</span>
+          Settings
+        </NavLink>
+
+
+        <NavLink
+          to="/"
+          className="sidebar-link logout-link"
+        >
+          <span className="sidebar-icon">
+            ↪
+          </span>
+
           Logout
-        </button>
+        </NavLink>
 
       </div>
 
